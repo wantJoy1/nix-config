@@ -43,6 +43,8 @@
       # auto-suspend off and do not manually suspend either. Display-off
       # (DPMS) works fine; don't conflate it with this bug.
       autoSuspend.action = "nothing";
+      # Workaround: https://invent.kde.org/plasma/powerdevil/-/merge_requests/654
+      dimDisplay.enable = false;
       turnOffDisplay.idleTimeout = 1800;
     };
   };

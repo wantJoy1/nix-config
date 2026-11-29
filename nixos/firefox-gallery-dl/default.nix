@@ -4,10 +4,12 @@ let
   extensionId = "gallery-dl-context@wantjoy1.github.io";
   hostName = "org.wantjoy.gallery_dl";
 
+  guarded = pkgs.callPackage ../gallery-dl/guarded.nix { };
+
   hostWrapper = pkgs.writeShellScript "gallery-dl-host-wrapper" ''
-    export GALLERY_DL_BIN=${pkgs.gallery-dl}/bin/gallery-dl
+    export GALLERY_DL_BIN=${lib.getExe guarded}
     export PATH=${pkgs.coreutils}/bin:$PATH
-    exec ${pkgs.nushell}/bin/nu ${./host.nu}
+    exec ${lib.getExe pkgs.nushell} --no-config-file ${./host.nu}
   '';
 
   xpi = ./gallery-dl-context.xpi;

@@ -1,6 +1,6 @@
 $env.config.show_banner = false
 
-alias gdl = gallery-dl
+alias gdl = gallery-dl-guarded
 
 def invalid-filename-targets [] {
   glob "**/*"

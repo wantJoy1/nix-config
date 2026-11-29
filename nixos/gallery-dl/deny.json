@@ -1,0 +1,17 @@
+[
+  {
+    "hosts": [
+      "x.com",
+      "twitter.com"
+    ],
+    "deny": [
+      "/",
+      "/home",
+      "/explore/*",
+      "/notifications/*",
+      "/messages/*",
+      "/search",
+      "/i/bookmarks"
+    ]
+  }
+]

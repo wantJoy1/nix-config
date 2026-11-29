@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "gallery-dl context menu",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Run gallery-dl on the page / link / selection URL via right-click.",
   "browser_specific_settings": {
     "gecko": {

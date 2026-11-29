@@ -1,1 +1,4 @@
-background.js
+_build/
+target/
+.mooncakes/
+pkg.generated.mbti

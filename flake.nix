@@ -24,6 +24,10 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    moonbit-overlay = {
+      url = "github:moonbit-community/moonbit-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -34,11 +38,12 @@
       plasma-manager,
       herdr,
       git-hooks,
+      moonbit-overlay,
       ...
     }:
     let
       userName = "wantjoy";
-      specialArgs = { inherit userName herdr; };
+      specialArgs = { inherit userName herdr moonbit-overlay; };
       homeManagerDefaults = {
         home-manager = {
           useGlobalPkgs = true;
@@ -101,7 +106,8 @@
           default = pkgs.mkShell {
             inherit (pre-commit) shellHook;
             packages = pre-commit.enabledPackages ++ [
-              pkgs.deno
+              moonbit-overlay.packages.${system}.latest
+              pkgs.nodejs
               pkgs.web-ext
               pkgs.git
             ];

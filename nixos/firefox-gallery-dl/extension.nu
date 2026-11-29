@@ -1,5 +1,10 @@
 #!/usr/bin/env nu
 
+def bump-patch [version: string] {
+  let parts = ($version | split row "." | each { into int })
+  $parts | drop 1 | append (($parts | last) + 1) | each { into string } | str join "."
+}
+
 def build-dist [ext_dir: string, version?: string] {
   do {
     cd $ext_dir
@@ -35,21 +40,23 @@ def "main build" [] {
 
 # 拡張をビルド・AMO 署名し、gallery-dl-context.xpi と manifest.json を更新する
 def "main release" [
-  version: string # 新しい拡張バージョン (例: 0.2.2)
+  version?: string # 省略時は現在のバージョン末尾を自動で +1 する (例: 0.2.1 -> 0.2.2)
 ] {
-  if ($version !~ '^\d+(\.\d+){1,3}$') {
-    error make { msg: $"Invalid extension version: ($version)" }
-  }
-
   let ext_dir = ($env.FILE_PWD | path join extension)
   let manifest_path = ($ext_dir | path join manifest.json)
   let current = (open $manifest_path | get version)
-  if ($version == $current) {
-    error make { msg: $"Version ($version) is already current; bump it for AMO signing" }
+  let next = if ($version != null) { $version } else { bump-patch $current }
+
+  if ($next !~ '^\d+(\.\d+){1,3}$') {
+    error make { msg: $"Invalid extension version: ($next)" }
+  }
+  if ($next == $current) {
+    error make { msg: $"Version ($next) is already current; bump it for AMO signing" }
   }
 
-  let dist_dir = (build-dist $ext_dir $version)
+  let dist_dir = (build-dist $ext_dir $next)
 
+  print $"Releasing ($current) -> ($next)"
   let api_key = (input "AMO API key (JWT issuer): " | str trim)
   let api_secret = (input --suppress-output "AMO API secret (JWT secret): " | str trim)
   print ""
@@ -71,6 +78,6 @@ def "main release" [
     rm --recursive --force $signed_dir
   }
 
-  let updated = (open $manifest_path | update version $version | to json --indent 2)
+  let updated = (open $manifest_path | update version $next | to json --indent 2)
   $"($updated)\n" | save --force $manifest_path
 }

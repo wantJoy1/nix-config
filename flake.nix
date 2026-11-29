@@ -16,10 +16,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    herdr = {
-      url = "github:ogulcancelik/herdr/v0.7.1";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -36,14 +32,13 @@
       nixos-hardware,
       home-manager,
       plasma-manager,
-      herdr,
       git-hooks,
       moonbit-overlay,
       ...
     }:
     let
       userName = "wantjoy";
-      specialArgs = { inherit userName herdr moonbit-overlay; };
+      specialArgs = { inherit userName moonbit-overlay; };
       homeManagerDefaults = {
         home-manager = {
           useGlobalPkgs = true;

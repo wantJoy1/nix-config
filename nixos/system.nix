@@ -2,7 +2,6 @@
   pkgs,
   lib,
   userName,
-  herdr,
   moonbit-overlay,
   ...
 }:
@@ -10,10 +9,7 @@
 {
   nixpkgs = {
     config.allowUnfree = true;
-    overlays = [
-      herdr.overlays.default
-      moonbit-overlay.overlays.default
-    ];
+    overlays = [ moonbit-overlay.overlays.default ];
   };
   nix = {
     settings.experimental-features = [

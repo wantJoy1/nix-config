@@ -38,7 +38,6 @@
       opencode-desktop
       goose-desktop
       antigravity-hub
-      herdr
       kdePackages.kate
       kdePackages.konsole
       vlc
@@ -83,14 +82,6 @@
     helix = {
       enable = true;
       settings.theme = "base16_transparent";
-    };
-
-    jujutsu = {
-      enable = true;
-      settings.user = {
-        name = "wantJoy1";
-        email = "wantjoy1@gmail.com";
-      };
     };
 
     nushell = {

@@ -103,6 +103,7 @@
             packages = pre-commit.enabledPackages ++ [
               moonbit-overlay.packages.${system}.latest
               pkgs.nodejs
+              pkgs.nushell
               pkgs.web-ext
               pkgs.git
             ];

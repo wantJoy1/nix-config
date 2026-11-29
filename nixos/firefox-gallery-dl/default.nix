@@ -1,7 +1,7 @@
 { lib, pkgs, ... }:
 
 let
-  extensionId = "gallery-dl-context@wantjoy1.github.io";
+  extensionId = (lib.importJSON ./extension/manifest.json).browser_specific_settings.gecko.id;
   hostName = "org.wantjoy.gallery_dl";
 
   guarded = pkgs.callPackage ../gallery-dl/guarded.nix { };
@@ -23,10 +23,8 @@ in
     allowed_extensions = [ extensionId ];
   };
 
-  programs.firefox.policies.ExtensionSettings = lib.mkIf (builtins.pathExists xpi) {
-    ${extensionId} = {
-      installation_mode = "force_installed";
-      install_url = "file://${xpi}";
-    };
+  programs.firefox.policies.ExtensionSettings.${extensionId} = {
+    installation_mode = "force_installed";
+    install_url = "file://${xpi}";
   };
 }

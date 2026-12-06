@@ -95,6 +95,7 @@
 
     nushell = {
       enable = true;
+      loadSessionVariables = true;
       extraConfig = ''
         ${builtins.readFile ./nushell/custom.nu}
         ${builtins.readFile ./nushell/fanbox/fanbox_payments.nu}

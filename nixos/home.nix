@@ -51,7 +51,15 @@
 
     carapace.enable = true;
 
-    direnv.enable = true;
+    direnv = {
+      enable = true;
+      enableNushellIntegration = true;
+      nix-direnv.enable = true;
+      config.global = {
+        hide_env_diff = true;
+        warn_timeout = "1m";
+      };
+    };
 
     firefox = {
       enable = true;
@@ -70,6 +78,7 @@
 
     git = {
       enable = true;
+      ignores = [ ".direnv/" ];
       settings = {
         init.defaultBranch = "main";
         user = {

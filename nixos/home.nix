@@ -33,6 +33,7 @@
         libraries = [ (python3Packages.toPythonModule gallery-dl) ];
       } (builtins.readFile ./gallery-dl/pixiv_bookmark.py))
       (pkgs.callPackage ./gallery-dl/guarded.nix { })
+      (pkgs.callPackage ../pkgs/xurl { })
       obsidian
       google-chrome
       discord

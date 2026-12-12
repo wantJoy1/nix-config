@@ -35,6 +35,7 @@
       (pkgs.callPackage ./gallery-dl/guarded.nix { })
       obsidian
       google-chrome
+      discord
       claude-code
       opencode-desktop
       goose-desktop

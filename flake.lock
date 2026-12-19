@@ -115,6 +115,27 @@
         "type": "github"
       }
     },
+    "notes-site": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "quartz": "quartz"
+      },
+      "locked": {
+        "lastModified": 1797701218,
+        "narHash": "sha256-Xc8JdRELp1zPOcCqk3/P9v8yMBydccqK+QXtMEJycNY=",
+        "owner": "wantJoy1",
+        "repo": "notes-site",
+        "rev": "c358c584d96f406899b17abe29d217cfe3afa331",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wantJoy1",
+        "repo": "notes-site",
+        "type": "github"
+      }
+    },
     "plasma-manager": {
       "inputs": {
         "home-manager": [
@@ -162,8 +183,8 @@
         "moonbit-overlay": "moonbit-overlay",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
-        "plasma-manager": "plasma-manager",
-        "quartz": "quartz"
+        "notes-site": "notes-site",
+        "plasma-manager": "plasma-manager"
       }
     },
     "treefmt-nix": {

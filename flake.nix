@@ -24,9 +24,9 @@
       url = "github:moonbit-community/moonbit-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    quartz = {
-      url = "github:jackyzha0/quartz/v5";
-      flake = false;
+    notes-site = {
+      url = "github:wantJoy1/notes-site";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -38,13 +38,13 @@
       plasma-manager,
       git-hooks,
       moonbit-overlay,
-      quartz,
+      notes-site,
       ...
     }:
     let
       userName = "wantjoy";
       specialArgs = {
-        inherit userName moonbit-overlay quartz;
+        inherit userName moonbit-overlay notes-site;
       };
       homeManagerDefaults = {
         home-manager = {

@@ -4,6 +4,7 @@
   pkgs,
   osConfig,
   userName,
+  notes-site,
   ...
 }:
 
@@ -11,7 +12,6 @@
   imports = [
     ./dlsite
     ./firefox-gallery-dl
-    ./notes-site
   ];
 
   home = {
@@ -36,6 +36,7 @@
       (pkgs.callPackage ./gallery-dl/guarded.nix { })
       (pkgs.callPackage ../pkgs/gwscli { })
       (pkgs.callPackage ../pkgs/xurl { })
+      notes-site.packages.${pkgs.stdenv.hostPlatform.system}.default
       obsidian
       google-chrome
       discord

@@ -24,6 +24,10 @@
       url = "github:moonbit-community/moonbit-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    quartz = {
+      url = "github:jackyzha0/quartz/v5";
+      flake = false;
+    };
   };
 
   outputs =
@@ -34,11 +38,14 @@
       plasma-manager,
       git-hooks,
       moonbit-overlay,
+      quartz,
       ...
     }:
     let
       userName = "wantjoy";
-      specialArgs = { inherit userName moonbit-overlay; };
+      specialArgs = {
+        inherit userName moonbit-overlay quartz;
+      };
       homeManagerDefaults = {
         home-manager = {
           useGlobalPkgs = true;

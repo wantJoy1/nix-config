@@ -11,6 +11,7 @@
   imports = [
     ./dlsite
     ./firefox-gallery-dl
+    ./notes-site
   ];
 
   home = {

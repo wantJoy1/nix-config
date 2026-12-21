@@ -123,11 +123,11 @@
         "quartz": "quartz"
       },
       "locked": {
-        "lastModified": 1797701218,
-        "narHash": "sha256-Xc8JdRELp1zPOcCqk3/P9v8yMBydccqK+QXtMEJycNY=",
+        "lastModified": 1797871903,
+        "narHash": "sha256-zvZ0tuc+frP5aHgGkWsnBu4kQUKfF8oCDtPutuUyVMI=",
         "owner": "wantJoy1",
         "repo": "notes-site",
-        "rev": "c358c584d96f406899b17abe29d217cfe3afa331",
+        "rev": "ab71604d4ab31ba0dbeca3798e381c7f34cf1175",
         "type": "github"
       },
       "original": {

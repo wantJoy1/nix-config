@@ -16,7 +16,7 @@ in
     easyrpg-player
     nwjs
     onscripter
-    renpy
+    # renpy
   ];
 
   programs.nushell.extraConfig = builtins.readFile ./dlsite.nu;

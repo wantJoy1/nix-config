@@ -20,11 +20,6 @@ let menu_items : Array[MenuItem] = [
     title: "gallery-dl: このリンク",
     context: "link",
   },
-  {
-    id: "gallery-dl-selection",
-    title: "gallery-dl: 選択中のURL",
-    context: "selection",
-  },
 ]
 
 ///|
@@ -54,13 +49,10 @@ fn pick_url(
   menu_item_id : String,
   page_url? : String,
   link_url? : String,
-  selection_text? : String,
 ) -> String? {
   match menu_item_id {
     "gallery-dl-page" => page_url
     "gallery-dl-link" => link_url
-    "gallery-dl-selection" =>
-      selection_text.bind(fn(text) { non_empty(text.trim().to_owned()) })
     _ => None
   }
 }
@@ -134,7 +126,7 @@ extern "js" fn create_menu_item(
 
 ///|
 extern "js" fn on_menu_clicked(
-  cb : (String, String, String, String) -> Unit,
+  cb : (String, String, String) -> Unit,
 ) -> Unit =
   #|(cb) => {
   #|  browser.contextMenus.onClicked.addListener((info) =>
@@ -142,7 +134,6 @@ extern "js" fn on_menu_clicked(
   #|      String(info.menuItemId ?? ""),
   #|      typeof info.pageUrl === "string" ? info.pageUrl : "",
   #|      typeof info.linkUrl === "string" ? info.linkUrl : "",
-  #|      typeof info.selectionText === "string" ? info.selectionText : "",
   #|    ),
   #|  );
   #|}
@@ -218,13 +209,12 @@ fn main {
         }
       })
     })
-    on_menu_clicked(fn(menu_item_id, page_url, link_url, selection_text) {
+    on_menu_clicked(fn(menu_item_id, page_url, link_url) {
       match
         pick_url(
           menu_item_id,
           page_url?=non_empty(page_url),
           link_url?=non_empty(link_url),
-          selection_text?=non_empty(selection_text),
         ) {
         Some(url) => run_gallery_dl(url)
         None => ()

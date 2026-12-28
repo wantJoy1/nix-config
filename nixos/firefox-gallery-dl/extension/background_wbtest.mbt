@@ -11,19 +11,6 @@ test "pick_url routes each context to its URL field" {
 }
 
 ///|
-test "pick_url trims selection text" {
-  assert_eq(
-    pick_url("gallery-dl-selection", selection_text="  https://x  "),
-    Some("https://x"),
-  )
-}
-
-///|
-test "pick_url returns None for blank selection" {
-  assert_eq(pick_url("gallery-dl-selection", selection_text="   "), None)
-}
-
-///|
 test "pick_url returns None for unknown menu id" {
   assert_eq(pick_url("other", page_url="https://e"), None)
 }

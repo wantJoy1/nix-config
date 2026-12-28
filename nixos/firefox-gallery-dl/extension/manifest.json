@@ -1,19 +1,27 @@
 {
   "manifest_version": 3,
   "name": "gallery-dl context menu",
-  "version": "0.2.1",
-  "description": "Run gallery-dl on the page / link / selection URL via right-click.",
+  "version": "0.2.2",
+  "description": "Run gallery-dl on the page / link URL via right-click.",
   "browser_specific_settings": {
     "gecko": {
       "id": "gallery-dl-context@wantjoy1.github.io",
       "strict_min_version": "115.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   },
   "background": {
-    "scripts": ["background.js"]
+    "scripts": [
+      "background.js"
+    ]
   },
-  "permissions": ["contextMenus", "nativeMessaging", "notifications"]
+  "permissions": [
+    "contextMenus",
+    "nativeMessaging",
+    "notifications"
+  ]
 }

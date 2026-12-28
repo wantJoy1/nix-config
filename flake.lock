@@ -37,6 +37,23 @@
         "type": "github"
       }
     },
+    "hitsune": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798445821,
+        "narHash": "sha256-9BkEY+YYKs9mhkV8GPKBsd5C+OIW2cGcEAXfz+3oONM=",
+        "path": "/home/wantjoy/Documents/hitsune",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/wantjoy/Documents/hitsune",
+        "type": "path"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -179,6 +196,7 @@
     "root": {
       "inputs": {
         "git-hooks": "git-hooks",
+        "hitsune": "hitsune",
         "home-manager": "home-manager",
         "moonbit-overlay": "moonbit-overlay",
         "nixos-hardware": "nixos-hardware",

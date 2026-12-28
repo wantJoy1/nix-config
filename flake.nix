@@ -28,6 +28,10 @@
       url = "github:wantJoy1/notes-site";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    hitsune = {
+      url = "path:/home/wantjoy/Documents/hitsune";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -39,6 +43,7 @@
       git-hooks,
       moonbit-overlay,
       notes-site,
+      hitsune,
       ...
     }:
     let
@@ -120,7 +125,25 @@
 
       nixosConfigurations = builtins.mapAttrs makeHost {
         MinibookXN100 = [ ];
-        HX100G = [ ];
+        HX100G = [
+          hitsune.nixosModules.default
+          (
+            { pkgs, ... }:
+            {
+              services.desktopManager.hitsune = {
+                enable = true;
+                package = hitsune.packages.${pkgs.stdenv.hostPlatform.system}.hitsune.overrideAttrs (previous: {
+                  RUSTFLAGS = "${previous.RUSTFLAGS or ""} -C link-arg=-Wl,-rpath,${pkgs.lib.makeLibraryPath previous.buildInputs}";
+                });
+              };
+              environment.systemPackages = with pkgs; [
+                networkmanagerapplet
+                blueman
+                arandr
+              ];
+            }
+          )
+        ];
         GPDP3 = [ ];
         SurfacePro8 = [ nixos-hardware.nixosModules.microsoft-surface-pro-intel ];
       };

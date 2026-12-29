@@ -47,6 +47,7 @@
       kdePackages.kate
       kdePackages.konsole
       vlc
+      spotify
       stockfish
       androidenv.androidPkgs.platform-tools
     ];
